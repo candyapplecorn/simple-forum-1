@@ -1,5 +1,11 @@
 import mockData from "../mock-data/mock-board-data";
-function ThreadSubject() {
+import { Link, useParams } from "react-router-dom";
+
+interface ThreadSubjectProps {
+  subject: string;
+}
+
+function ThreadSubject(props: ThreadSubjectProps) {
   /*need to figure out how to conditionally pull an item
  from the map. would need to pass the string from either
  the pressed button on main page, the entered subject from
@@ -8,15 +14,7 @@ function ThreadSubject() {
   return (
     <div>
       <header>
-        <div>
-          {mockData.map((item, i) => (
-            <tr key={i}>
-              <h1>{item.title}</h1>
-              <br />
-              <hr />
-            </tr>
-          ))}
-        </div>
+        <div><h1>{props.subject}</h1></div>
       </header>
     </div>
   );
